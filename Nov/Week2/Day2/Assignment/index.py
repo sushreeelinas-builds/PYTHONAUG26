@@ -96,12 +96,29 @@
 
 
 # 8. ake a password as input. If the password is "python123", print "Login Successful"; otherwise, print "Invalid Password".
-password = input("Enter your password :")
+# password = input("Enter your password :")
 
-if password == "python123":
-    print("Login Successful")
-else :
-    print("Invalid Password")
+# if password == "python123":
+#     print("Login Successful")
+# else :
+#     print("Invalid Password")
+
+# 9.Leap Year
+# Write a program to check whether a given year is a leap year.
+
+year = int(input("Enter the year: "))
+
+if year % 400 == 0:
+    print("Leap year")
+elif year % 100 == 0:
+    print("Not a leap year")
+elif year % 4 == 0:
+    print("Leap year")
+else:
+    print("Not a leap year")
+
+
+
     
 
 
