@@ -95,6 +95,17 @@
 #     print("Invalid")
 
 
+# 8. ake a password as input. If the password is "python123", print "Login Successful"; otherwise, print "Invalid Password".
+password = input("Enter your password :")
+
+if password == "python123":
+    print("Login Successful")
+else :
+    print("Invalid Password")
+    
+
+
+
 
 ## Loops
 
