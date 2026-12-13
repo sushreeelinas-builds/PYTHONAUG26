@@ -63,6 +63,23 @@
  
 # 5. Create two employee objects with different names and salaries using a constructor.
 
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+
+employee1 = Employee("Elina", 30000)
+employee2 = Employee("Rahul", 45000)
+
+print("Employee 1:")
+print("Name:", employee1.name)
+print("Salary:", employee1.salary)
+
+print("\nEmployee 2:")
+print("Name:", employee2.name)
+print("Salary:", employee2.salary)
+
 
 
 # 6. Create a class called Calculator with add(), sub(), multiply() and divide() methods.
