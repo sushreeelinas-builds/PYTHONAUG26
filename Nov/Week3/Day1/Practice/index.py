@@ -56,7 +56,7 @@
 #     if age >= 18:
 #         return"Eligible"
 #     else:
-#         return"mot eligible"
+#         return"not eligible"
 
 # print(voting(30))
         
