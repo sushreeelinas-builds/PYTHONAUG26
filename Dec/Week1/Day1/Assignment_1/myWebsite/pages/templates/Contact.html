@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Northstar Digital</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <nav class="bg-black text-white p-8">
+        <div class="container mx-auto flex justify-center items-center">
+
+             <div class="space-x-6">
+            <a href="/" class="hover:text-yellow-300">Home</a>
+            <a href="/about/" class="hover:text-yellow-300">About</a>
+            <a href="/contact/" class="hover:text-yellow-300">Contact</a>
+            <a href="/services/" class="hover:text-yellow-300">Service</a>
+        </div>
+
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 py-12">
+          <h1 class="text-5xl font-bold text-black mb-10">
+            Contact Us
+        </h1>
+        <div class="w-full max-w-xl text-left">
+            <form action="#" method="post" class="space-y-6">
+                
+                <div>
+                    <label for="name" class="block text-black font-semibold mb-2">
+                        Name
+                    </label>
+
+                    <input id="name" name="name" placeholder="Enter your name"
+                        class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="email" class="block text-black font-semibold mb-2">
+                        Email
+                    </label>
+
+                    <input id="email" name="email" placeholder="Enter your email" 
+                        class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="message" class="block text-black font-semibold mb-2">
+                        Message
+                    </label>
+
+                    <textarea id="message" name="message"  placeholder="Write your message"
+                        class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    ></textarea>
+                </div>
+                <div class="text-center">
+                    <button
+                        type="submit"
+                        class="bg-black text-white px-8 py-3 rounded-lg hover:bg-blue-900 transition duration-300">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>
