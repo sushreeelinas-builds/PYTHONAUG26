@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+    <nav class="bg-white text-gray-600 p-4 px-40">       
+    <a href="{% url 'home' %}"
+       class="text-2xl ">
+         ← Back to Home
+    </a>
+</nav>
+   <section class=" mx-auto px-40 py-16 ">
+    <div class="text-center pb-10">
+         <h1 class="text-4xl font-bold ">
+            Our Latest Blogs
+        </h1>
+    </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            {% for blog in blogs %}
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                <img src="{{ blog.image }}" alt="{{ blog.title }}"
+                     class="w-full h-52 object-cover">
+                <div class="p-6">
+                    <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-semibold">
+                        {{ blog.category }}
+                    </span>
+                    <h2 class="text-xl font-bold mt-4 mb-3">
+                        {{ blog.title }}
+                    </h2>
+                    <div class="text-gray-500 text-sm space-y-2 mb-5">
+                        <p>Author: {{ blog.author }}</p>
+                        <p>Date: {{ blog.date }}</p>
+                    </div>
+
+                    <a href="{% url 'blogDetails' blog.id %}"
+                       class="inline-block bg-slate-900 text-white px-5 py-2 rounded-lg hover:bg-indigo-700">
+                        Read More
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <p>No blogs available.</p>
+            {% endfor %}
+        </div>
+    </section>
+</body>
+</html>
