@@ -1,49 +1,111 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ blog.title }} | Blogging</title>
+    <title>{{ blog.title }} | TechPulse</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-50 text-slate-800">
-    <section class="max-w-4xl mx-auto px-6 py-14">
-        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-            <img src="{{ blog.image }}"
-                 alt="{{ blog.title }}"
-                 class="w-full h-96 object-cover">
-            <div class="p-8">
-                <span class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-sm font-semibold">
-                    {{ blog.category }}
-                </span>
 
-                <h1 class="text-4xl font-bold mt-6 mb-5">
-                    {{ blog.title }}
-                </h1>
-                <div class="flex flex-wrap gap-6 text-gray-500 text-sm border-b pb-6">
-                    <p>
-                        Author: {{ blog.author }}
-                    </p>
-                    <p>
-                        Date: {{ blog.date }}
-                    </p>
+<body class="bg-white text-black font-[Inter]">
+
+    <!-- Article Section -->
+    <main class="max-w-5xl mx-auto px-6 py-16">
+
+        <!-- Breadcrumb -->
+        <div class="text-sm text-gray-500 mb-8">
+            <a href="/" class="hover:text-violet-400">Home</a>
+            <span class="mx-2">/</span>
+            <a href="{% url 'blogListing' %}" class="hover:text-violet-400">Blogs</a>
+            <span class="mx-2">/</span>
+            <span class="text-violet-400">Blog Details</span>
+        </div>
+
+        <!-- Article Heading -->
+        <div class="mb-10">
+
+            <span class="inline-block bg-violet-500/10 border border-violet-500/30
+                         text-violet-400 px-4 py-2 rounded-full text-sm font-semibold">
+                {{ blog.category }}
+            </span>
+
+            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mt-7 mb-7">
+                {{ blog.title }}
+            </h1>
+
+              <!-- Short Description -->
+    <div class="text-gray-400 text-lg leading-8 max-w-3xl mb-8">
+        {{ blog.short_description }}
+    </div>
+
+            <div class="flex flex-wrap items-center gap-6 text-sm text-gray-400">
+
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full bg-violet-600/20
+                                flex items-center justify-center text-violet-400 font-bold">
+                        {{ blog.author|slice:":1" }}
+                    </div>
+                    <div>
+                        <p class="text-gray-500 text-xs">Written by</p>
+                        <p class="text-black font-medium">{{ blog.author }}</p>
+                    </div>
                 </div>
-                <div class="mt-8">
-                    <h2 class="text-2xl font-bold mb-4">
-                        About This Article
-                    </h2>
-                    <p class="text-gray-600 leading-8 text-lg">
-                        {{ blog.content }}
-                    </p>
+
+                <div class="h-8 w-px bg-white/10"></div>
+
+                <div>
+                    <p class="text-gray-500 text-xs">Published on</p>
+                    <p class="text-black">{{ blog.date }}</p>
                 </div>
-                <div class="mt-10">
-                    <a href="{% url 'blogListing' %}"
-                       class="inline-block bg-slate-900 text-white px-7 py-3 rounded-lg hover:bg-indigo-700">
-                       Back to Blogs
-                    </a>
-                </div>
+
             </div>
         </div>
-    </section>
+
+        <!-- Hero Image -->
+        <div class="rounded-3xl overflow-hidden border border-white/10
+                    shadow-2xl shadow-violet-950/20 mb-12">
+            <img src="{{ blog.image }}"
+                 alt="{{ blog.title }}"
+                 class="w-full h-[280px] md:h-[480px] object-cover
+                        hover:scale-105 transition duration-700">
+        </div>
+
+        <!-- Article Content -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+            <!-- Main Content -->
+            <article class="md:col-span-2">
+
+                <div class="flex items-center gap-3 mb-">
+                    <div class="w-1 h-8 bg-violet-500 rounded-full"></div>
+                    <h2 class="text-2xl font-bold">About This Blog</h2>
+                </div>
+
+                <div class="text-gray-600 text-lg leading-9 whitespace-pre-line">
+                    {{ blog.content }}
+                </div>
+
+                <!-- Bottom Navigation -->
+                <div class="mt-8 pt-8 border-t border-white/10">
+                    <a href="{% url 'blogListing' %}"
+                       class="inline-flex items-center gap-3 bg-violet-600
+                              hover:bg-violet-700 text-white px-7 py-3.5
+                              rounded-xl font-semibold transition duration-300
+                              shadow-lg shadow-violet-900/30">
+                        ← Back to Blogs
+                    </a>
+                </div>
+
+            </article>
+
+            
+
+        </div>
+
+    </main>
+
+
 </body>
 </html>
