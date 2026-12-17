@@ -61,5 +61,8 @@ def products(request):
     })
     
 def productDetails(request, product_id):
-    print(product_id)
-    return render(request, 'productDetails.html') 
+    for product in productsData:
+        if product['id'] == product_id:
+            return render(request, "productDetails.html",{
+                'data': product
+            }) 
