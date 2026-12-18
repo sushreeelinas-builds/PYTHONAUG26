@@ -1,0 +1,26 @@
+from django.db import migrations, models
+
+class Migration(migrations.Migration):
+
+    initial = True
+    dependencies = []
+    operations = [
+        migrations.CreateModel(
+            name='Artists',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('name', models.CharField(max_length=50)),
+                ('age', models.IntegerField()),
+                ('email', models.EmailField(max_length=254)),
+                ('phone', models.CharField(max_length=15)),
+                ('bio', models.TextField()),
+                ('experience', models.FloatField()),
+                ('hourly_rate', models.DecimalField(decimal_places=2, max_digits=10)),
+                ('category', models.CharField(max_length=50)),
+                ('is_available', models.BooleanField()),
+                ('joining_date', models.DateField()),
+                ('portfolio_url', models.URLField()),
+                ('total_project', models.PositiveIntegerField()),
+            ],
+        ),
+    ]
