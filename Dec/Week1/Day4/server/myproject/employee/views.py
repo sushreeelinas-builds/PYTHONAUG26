@@ -10,23 +10,32 @@ from rest_framework.pagination import LimitOffsetPagination
 @api_view(['POST'])
 def create_employee(request):
 
-    ser_res = EmployeeSerializer(data=request.data, many=True)
+    print("Received Data:", request.data)
+
+    ser_res = EmployeeSerializer(
+        data=request.data,
+        many=True
+    )
 
     if ser_res.is_valid():
 
         ser_res.save()
 
+        print("Employee Created Successfully")
+
         return Response({
             'status': True,
             'message': "Employee added successfully",
             'data': ser_res.data
-        })
+        }, status=status.HTTP_201_CREATED)
+
+    print("Serializer Errors:", ser_res.errors)
 
     return Response({
         'status': False,
         'message': "Employee creation failed",
         'errors': ser_res.errors
-    })
+    }, status=status.HTTP_400_BAD_REQUEST)
 
 
 
