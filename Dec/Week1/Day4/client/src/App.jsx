@@ -1,87 +1,76 @@
-
 import { useState } from "react";
 import "./App.css";
-import axios from "axios"
+import axios from "axios";
 
 function App() {
-    const [name, setName] = useState("");
-    const [age, setAge] = useState("");
-    const [salary, setSalary] = useState("");
-    const [city, setCity] = useState("");
-    const [gender, setGender] = useState("");
+  const [name, setName] = useState("");
+  const [age, setAge] = useState("");
+  const [salary, setSalary] = useState("");
+  const [city, setCity] = useState("");
+  const [gender, setGender] = useState("");
 
-    const baseUrl = import.meta.env.VITE_BASE_URL;
+  const baseUrl = import.meta.env.VITE_BASE_URL;
 
-    const handleSubmit =async () => {
+  const handelSubmit = async () => {
+    const posturl = baseUrl + "/employee/create";
 
-        const posturl = baseUrl + "/employee/create";
-
-        const payload = {
-            name: name,
-            age: Number(age),
-            salary: Number(salary),
-            city: city,
-            gender: gender
-        };
-
-        try{
-            const res = await axios.post(posturls,payload)
-            console.log()
-
-        }catch(err){
-            console.log(err)
-
-        }
-
-        
+    const payload = {
+      name: name,
+      age: Number(age),
+      salary: Number(salary),
+      city: city,
+      gender: gender,
     };
 
-    return (
-        <div>
+    try {
 
-            <h1>Employee</h1>
+      const res = await axios.post(posturl,payload)
 
-            <div>
-                <input
-                    type="text"
-                    placeholder="Enter your name"
-                    onChange={(e) => setName(e.target.value)}
-                />
+      console.log(res.data);
+      
 
-                <input
-                    type="number"
-                    placeholder="Enter your age"
-                    onChange={(e) => setAge(e.target.value)}
-                />
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
-                <input
-                    type="number"
-                    placeholder="Enter your salary"
-                    onChange={(e) => setSalary(e.target.value)}
-                />
+  return (
+    <div>
+      <h1>Employee</h1>
 
-                <input
-                    type="text"
-                    placeholder="Enter your city"
-                    onChange={(e) => setCity(e.target.value)}
-                />
-            </div>
+      <div>
+        <input
+          type="text"
+          placeholder="Enter Emp name"
+          onChange={(e) => setName(e.target.value)}
+        />
+        <input
+          type="number"
+          placeholder="Enter Emp Age"
+          onChange={(e) => setAge(e.target.value)}
+        />
+        <input
+          type="number"
+          placeholder="Enter Emp Salary"
+          onChange={(e) => setSalary(e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="Enter Emp City"
+          onChange={(e) => setCity(e.target.value)}
+        />
 
-            <select onChange={(e) => setGender(e.target.value)}>
-                <option value="">--select--</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="others">Others</option>
-            </select>
+        <select onChange={(e) => setGender(e.target.value)}>
+          <option value="">--Select--</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
 
-            <br /><br />
-
-            <button type="button" onClick={handleSubmit}>
-                Submit
-            </button>
-
-        </div>
-    );
+        <button onClick={handelSubmit}>Submit</button>
+      </div>
+    </div>
+  );
 }
 
 export default App;
