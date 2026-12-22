@@ -1,0 +1,3 @@
+gunicorn
+djangorestframework
+django
