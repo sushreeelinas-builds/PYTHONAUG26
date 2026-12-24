@@ -90,3 +90,55 @@ def get_artists(request):
     result_page = paginator.paginate_queryset(res, request)
     serializer = ArtistSerializer(result_page, many=True)
     return paginator.get_paginated_response(serializer.data)
+
+@api_view(['PUT'])
+def edit_artists(request,id):
+    
+    try:
+        res = Artist.objects.get(id = id)  
+    except Artist.DoesNotExist:
+        return Response({
+            'status':False,
+            'message':'Employee Not found'
+        })    
+    
+    ser_res = ArtistSerializer(
+        res,
+        data=request.data,
+        partial=True
+    )
+    
+    if ser_res.is_valid():
+        ser_res.save()
+        
+        return Response({
+            'status':True,
+            'message':'Employee updated',
+            'data':ser_res.data
+        })
+    
+    return Response({
+        'status':False,
+        'message':'Employe updated faild',
+        'errors' :ser_res.errors
+    })    
+    
+@api_view(['DELETE'])
+def delete_artists(request,id):
+    
+    try:
+        res = Artist.objects.get(id = id)
+        
+    except Artist.DoesNotExist:
+        
+        return Response({
+            'status':False,
+            'message':'Artist not found'
+        })    
+        
+    res.delete()   
+    
+    return Response({
+        'status':True,
+        'message':'Artist deleted success'
+    })
