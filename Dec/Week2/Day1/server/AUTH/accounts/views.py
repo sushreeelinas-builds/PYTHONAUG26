@@ -5,6 +5,9 @@ from rest_framework.response import Response
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from .serializers import RegisterSerializer
 from rest_framework.authtoken.models import Token
+from .models import UserProfile
+from django.contrib.auth.models import User
+
 
 # Create your views here.
 @api_view(['POST'])
@@ -16,7 +19,10 @@ def register(request):
     
     if ser_res.is_valid():
         user  = ser_res.save()
+        UserProfile.objects.create(user=user)
         token, _ =Token.objects.get_or_create(user = user)
+        
+        
         
         
         return Response({
@@ -63,12 +69,18 @@ def login(request):
 @permission_classes([IsAuthenticated])
 def profile(request):
     
+    
+    user = request.user
+    profile = request.user.profile
+    
     print(request.user)
     return Response({
         'status':True,
         'message':'Profile get successfuly',
         'username':request.user.username,
-        'email':request.user.email
+        'email':request.user.email,
+        'address': profile.address,
+        'gender': profile.gender,
     })
     
 @api_view(['POST'])
@@ -79,8 +91,51 @@ def logout(request):
         'status':True,
         'message':'Logout Successs'
     })
-    
+
    
     
+@api_view(['PUT'])
+@permission_classes([IsAuthenticated])
+def update_user_profile(request, user_id):
+    
+    try:
+        user = User.objects.get(id = user_id)
+        profile = user.profile
+        
+    except User.DoesNotExist:
 
+
+     return Response({
+        'status': False,
+        'message' : 'User not found'
+     })
+     
+     
+    except UserProfile.DoesNotExist:
+        return Response({
+            'status': False,
+            'message' : 'User Profile not found'
+            
+        })
+        
+    if request.user.id != user_id:
+        return Response({
+            'status': False,
+            'message' : 'Not allow to edit other user profile'
+        })
+        
+    address = request.data.get("address")
+    gender = request.data.get("gender")
+    
+    if gender not in UserProfile.Gender.values:
+        return Response({
+    'status': False,
+    'message': 'Invalid Gender'
+})
+    
+    profile.address = address
+    profile.gender = gender
+    profile.save()
+    
+    return Response("profile updated successfully")
     
