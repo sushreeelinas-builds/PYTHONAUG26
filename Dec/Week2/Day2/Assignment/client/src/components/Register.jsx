@@ -214,15 +214,7 @@ const handelSubmit = async (e) => {
                     </span>
                     <div className="h-px flex-1 bg-[#c9b9aa]"></div>
                 </div>
-                <button
-                    type="button"
-                    className="flex w-full items-center justify-center gap-3 rounded-xl bg-white py-4 text-sm font-medium text-[#302719] shadow-sm transition hover:bg-[#f8f5f1]"
-                >
-                    <span className="text-xl font-bold text-[#4285F4]">
-                        G
-                    </span>
-                    Continue with Google
-                </button>
+                
                 <p className="mt-7 text-center text-sm text-[#554a3e]">
                     Already have an account?
                     <a
