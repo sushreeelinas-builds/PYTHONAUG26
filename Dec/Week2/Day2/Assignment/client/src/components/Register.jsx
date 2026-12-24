@@ -15,47 +15,63 @@ function Register() {
 
     const baseUrl = import.meta.env.VITE_BASE_URL;
 
-    const handelSubmit = async (e) => {
 
-        e.preventDefault();
-        setMessage("");
-        setErrors({});
+const handelSubmit = async (e) => {
 
-        const posturl = baseUrl + "/register/";
+    e.preventDefault();
 
-        const payload = {
-            username: username,
-            email: email,
-            password: password
-        };
+    setMessage("");
+    setErrors({});
 
-        try {
-            const res = await axios.post(posturl, payload);
-            console.log(res.data);
+    const posturl = baseUrl + "/register/";
 
-            if (res.data.status === true) {
-                setMessage(res.data.message);
-
-                if (res.data.token) {
-                    localStorage.setItem("token", res.data.token);
-                }
-                setUsername("");
-                setEmail("");
-                setPassword("");
-
-            } else {
-                setMessage(res.data.message);
-            }
-
-        } catch (err) {
-            console.log(err);
-            if (err.response?.status === 400) {
-                setErrors(err.response.data.errors || {});
-            } else {
-                setMessage("Something went wrong!");
-            }
-        }
+    const payload = {
+        username,
+        email,
+        password
     };
+
+    try {
+
+        const res = await axios.post(posturl, payload);
+
+        console.log("API Response:", res.data);
+
+        if (res.data.status === true) {
+
+            setMessage(res.data.message);
+
+            if (res.data.token) {
+                localStorage.setItem("token", res.data.token);
+            }
+
+            setUsername("");
+            setEmail("");
+            setPassword("");
+
+        } else {
+
+            setMessage(res.data.message);
+
+        }
+
+    } catch (err) {
+
+        console.log("Registration Error:", err.response?.data);
+
+        if (err.response?.status === 400) {
+
+            setErrors(err.response.data.errors || {});
+            setMessage(err.response.data.message || "Registration failed");
+
+        } else {
+
+            setMessage("Something went wrong!");
+
+        }
+    }
+};
+
 
     return (
         <div
