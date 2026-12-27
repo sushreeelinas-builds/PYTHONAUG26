@@ -1,4 +1,3 @@
-
 from django.contrib.auth.models import User
 from django.db import models
 
@@ -25,6 +24,12 @@ class UserProfile(models.Model):
         null=True,
         blank=True
     )
+    
+    phone = models.CharField(max_length=15, blank=True, default='')
+    city = models.CharField(max_length=100, blank=True, default='')
+    district = models.CharField(max_length=100, blank=True, default='')
+    state = models.CharField(max_length=100, blank=True, default='')
+    country = models.CharField(max_length=100, blank=True, default='')
 
     def __str__(self):
         return self.user.username
