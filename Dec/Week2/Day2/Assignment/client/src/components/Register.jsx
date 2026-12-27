@@ -76,8 +76,8 @@ const handelSubmit = async (e) => {
     return (
         <div
             className="min-h-screen w-full flex items-center justify-between px-5 sm:px-10 lg:px-20
-    bg-fixed bg-cover bg-contain bg-no-repeat overflow-hidden
-    bg-[url('https://static.vecteezy.com/system/resources/thumbnails/076/764/023/small/succulents-on-a-bookshelf-interior-decor-home-interior-design-concept-photo.jpeg')]"
+     bg-cover  bg-center  bg-no-repeat 
+    bg-[url('/register.png')]"
         >
             <div className="hidden color-[#fff5e9] md:block max-w-xl text-white">
                 <h1 className=" text-xl font-bold  lg:text-4xl mb-40">
