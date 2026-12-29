@@ -3,36 +3,36 @@ from rest_framework import serializers
 from .models import Blog
 
 
-# USER REGISTER SERIALIZER
 class RegisterSerializer(serializers.ModelSerializer):
-
-    password = serializers.CharField(write_only=True)
-
+    
     class Meta:
         model = User
         fields = ['username', 'email', 'password']
-
-    def create(self, validated_data):
-
+        
+    def create(self, validated_data):                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+        
         user = User.objects.create_user(
-            username=validated_data['username'],
-            email=validated_data['email'],
-            password=validated_data['password']
+            username = validated_data['username'],
+            email = validated_data['email'],
+            password = validated_data['password']
         )
-
+        
         return user
-
+    
 
 class UserSerializer(serializers.ModelSerializer):
+    
     class Meta:
         model = User
-        fields = ['id' , 'username', 'email']
+        fields = ['id','username', 'email']
 
-# BLOG SERIALIZER
+
+
 class BlogSerializer(serializers.ModelSerializer):
+    
     user = UserSerializer(read_only = True)
-
+    
     class Meta:
-        model = Blog
-        fields = '__all__'
-        read_only_fields = ['created_at', 'updated_at']
+          model = Blog
+          fields = '__all__'
+          read_only_fields = ['created_at','updated_at']

@@ -20,7 +20,7 @@ from django.http import HttpResponse
 
 
 def welcome(request):
-    return HttpResponse("api Server running")
+    return HttpResponse("Welcome to blog apis...")
 
 
 
