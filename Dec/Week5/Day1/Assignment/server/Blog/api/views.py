@@ -81,6 +81,14 @@ def profile(request):
         'username': user.username,
         'email': user.email,
         'gender': profile.gender,
+        
+       
+                'phone': profile.phone,
+                'address': profile.address,
+                'city': profile.city,
+                'district': profile.district,
+                'state': profile.state,
+                'country': profile.country 
     }, status=status.HTTP_200_OK)
     
 @api_view(['POST'])
@@ -120,15 +128,24 @@ def update_user_profile(request, user_id):
             'message': 'Not allowed to edit other user profile'
         })
 
-  
+    address = request.data.get("address")
     gender = request.data.get("gender")
-
+    phone = request.data.get("phone")
+    city = request.data.get("city")
+    district = request.data.get("district")
+    state = request.data.get("state")
+    country = request.data.get("country")
 
     if gender not in UserProfile.Gender.values:
         return Response("Invalid Gender")
 
-   
+    profile.address = address
     profile.gender = gender
-    
+    profile.phone = phone
+    profile.city = city
+    profile.district = district
+    profile.state = state
+    profile.country = country
+    profile.save()
 
     return Response("Profile updated successfully")
