@@ -5,9 +5,10 @@ from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from .serializers import RegisterSerializer
+from .serializers import RegisterSerializer, BlogSerializer
 from .models import UserProfile
 from django.contrib.auth.models import User
+from .models import Blog
 
 # Create your views here.
 @api_view(['POST'])
@@ -149,3 +150,38 @@ def update_user_profile(request, user_id):
     profile.save()
 
     return Response("Profile updated successfully")
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def create_blog(request):
+    
+    res = BlogSerializer(data = request.data)
+    
+    if res.is_valid():
+        res.save(user = request.user)
+
+        return Response({
+            'status':True,
+            'message':"Blog created successfully"
+        }, status=status.HTTP_201_CREATED )    
+    
+    return Response({
+        'status':False,
+        'message':"Blog created faild",
+        'error': res.errors
+    }, status=status.HTTP_400_BAD_REQUEST)     
+    
+@api_view(['GET'])
+def get_blogs(request):
+
+    # blogs = Blog.objects.all().order_by('-created_at')
+    blogs = Blog.objects.select_related('user').all().order_by('-created_at')
+    
+    res =  BlogSerializer(blogs,many = True)
+    
+    return Response({
+        'status':True,
+        'message':'Got blogs',
+        'data': res.data
+    }) 
+   

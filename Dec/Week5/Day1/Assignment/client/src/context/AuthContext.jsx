@@ -17,7 +17,6 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Fetch logged-in user profile
   const getProfile = async () => {
     try {
       const response = await api.get("/profile/");
@@ -56,14 +55,12 @@ export const AuthProvider = ({ children }) => {
     return response.data;
   };
 
-  // Register
   const register = async (formData) => {
     const response = await api.post("/register/", formData);
 
     return response.data;
   };
 
-  // Logout
   const logout = async () => {
     try {
       await api.post("/logout/");
@@ -77,7 +74,6 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Load profile when token exists
   useEffect(() => {
     const loadUser = async () => {
       if (token) {

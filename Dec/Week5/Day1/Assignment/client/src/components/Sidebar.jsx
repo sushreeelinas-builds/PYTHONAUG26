@@ -28,10 +28,7 @@ const Sidebar = () => {
           Dashboard
         </NavLink>
 
-        <NavLink to="/admin/users" className={linkStyle}>
-          <Users size={20} />
-          Users
-        </NavLink>
+      
 
         <NavLink to="/" className={linkStyle}>
           <Home size={20} />

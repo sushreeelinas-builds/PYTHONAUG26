@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from rest_framework import serializers
+from .models import Blog
 
 
 
@@ -17,4 +18,23 @@ class RegisterSerializer(serializers.ModelSerializer):
             password=validate_data['password']
         )
         
+
+        
         return user
+    
+class UserSerializer(serializers.ModelSerializer):
+    
+    class Meta:
+        model = User
+        fields = ['id','username', 'email']
+
+
+
+class BlogSerializer(serializers.ModelSerializer):
+    
+    user = UserSerializer(read_only = True)
+    
+    class Meta:
+          model = Blog
+          fields = '__all__'
+          read_only_fields = ['created_at','updated_at']
